@@ -6,6 +6,8 @@
 
 [Git reset, revert, fork, fetch and push](UNDO-AND-REMOTES.md) · Ten practice steps, diagrams and Linux flock
 
+[Git merge vs rebase and conflict resolution](MERGE-VS-REBASE.md) · Compare histories and resolve conflicts in a seven-step lab
+
 [Operating systems for DevOps](OPERATING-SYSTEMS.md) · 77 playlist entries, diagrams and Linux exercises
 
 [Python and FastAPI for DevOps](PYTHON-FASTAPI.md) · Issue tracker, syntax, video chapters and tests
