@@ -4,6 +4,8 @@
 
 [Operating systems for DevOps](OPERATING-SYSTEMS.md) · 77 playlist entries, diagrams and Linux exercises
 
+[Python and FastAPI for DevOps](PYTHON-FASTAPI.md) · Issue tracker, syntax, video chapters and tests
+
 ## What does Git actually save?
 
 A normal commit records the contents selected by the last `git add`. Follow one file through the diagram, then predict what each of the three read commands below will print.
