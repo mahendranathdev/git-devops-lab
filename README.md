@@ -2,6 +2,8 @@
 
 [167 command examples](COMMANDS.md) · [31 video chapters](VIDEO.md) · [20 interview answers](INTERVIEW.md) · [Practical labs](LABS.md)
 
+[Operating systems for DevOps](OPERATING-SYSTEMS.md) · 77 playlist entries, diagrams and Linux exercises
+
 ## What does Git actually save?
 
 A normal commit records the contents selected by the last `git add`. Follow one file through the diagram, then predict what each of the three read commands below will print.
