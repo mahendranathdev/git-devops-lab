@@ -4,6 +4,8 @@
 
 [Git HEAD and detached HEAD](HEAD.md) · Seven-step practice lab, diagrams and commit recovery
 
+[Git reset, revert, fork, fetch and push](UNDO-AND-REMOTES.md) · Ten practice steps, diagrams and Linux flock
+
 [Operating systems for DevOps](OPERATING-SYSTEMS.md) · 77 playlist entries, diagrams and Linux exercises
 
 [Python and FastAPI for DevOps](PYTHON-FASTAPI.md) · Issue tracker, syntax, video chapters and tests
