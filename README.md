@@ -2,6 +2,8 @@
 
 [167 command examples](COMMANDS.md) · [31 video chapters](VIDEO.md) · [20 interview answers](INTERVIEW.md) · [Practical labs](LABS.md)
 
+[Git HEAD and detached HEAD](HEAD.md) · Seven-step practice lab, diagrams and commit recovery
+
 [Operating systems for DevOps](OPERATING-SYSTEMS.md) · 77 playlist entries, diagrams and Linux exercises
 
 [Python and FastAPI for DevOps](PYTHON-FASTAPI.md) · Issue tracker, syntax, video chapters and tests
