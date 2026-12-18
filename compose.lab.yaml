@@ -1,0 +1,21 @@
+services:
+  api:
+    image: "issue-api-lab:${LAB_TAG:-local}"
+    build:
+      context: .
+      dockerfile: Dockerfile.lab
+    ports:
+      - "127.0.0.1:${LAB_PORT:-18081}:8000"
+    volumes:
+      - issues:/home/lab/.fastapi-study
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/',timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 6
+volumes:
+  issues: {}

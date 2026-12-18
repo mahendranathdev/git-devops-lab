@@ -1,0 +1,26 @@
+pipeline {
+    agent { label 'linux-docker-lab' }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 15, unit: 'MINUTES')
+    }
+    stages {
+        stage('Prepare') {
+            steps {
+                sh 'bash -n bash-basics.sh && bash -n check-api.sh && bash -n run-api-ci.sh'
+                sh 'python3.12 -m venv .venv'
+                sh '.venv/bin/python -m pip install -r fastapi-requirements.txt'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'PATH="$PWD/.venv/bin:$PATH" bash run-api-ci.sh'
+            }
+        }
+        stage('Disposable Docker lab') {
+            steps {
+                sh 'bash docker-ci-lab.sh'
+            }
+        }
+    }
+}
