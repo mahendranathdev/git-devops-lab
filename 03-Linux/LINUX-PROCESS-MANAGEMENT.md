@@ -1,6 +1,6 @@
 # Linux Process Management for DevOps Engineers
 
-[Home](README.md) · [Linux boot process](LINUX-BOOT-PROCESS.md) · [Practical lab](#16-hands-on-practical-lab) · [Interview questions](#17-devops-interview-questions)
+[Home](../README.md) · [Linux boot process](LINUX-BOOT-PROCESS.md) · [Practical lab](#16-hands-on-practical-lab) · [Interview questions](#17-devops-interview-questions)
 
 ## 1. What is a process?
 
