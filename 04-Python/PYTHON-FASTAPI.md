@@ -1,6 +1,6 @@
 # Python and FastAPI for DevOps
 
-[Video by Traversy Media](https://youtu.be/8TMQcRcBnW8) · [Instructor repository](https://github.com/bradtraversy/fastapi-issue-tracker) · [Runnable app](issue_api.py) · [Tests](test_issue_api.py) · [Back to the lab](README.md)
+[Video by Traversy Media](https://youtu.be/8TMQcRcBnW8) · [Instructor repository](https://github.com/bradtraversy/fastapi-issue-tracker) · [Runnable app](../issue_api.py) · [Tests](../test_issue_api.py) · [Back to the lab](../README.md)
 
 **Goal**  Turn a disk alert into an issue, find it by ID, close it and prove the change survived a restart. You will use the same API from Swagger, Bash and Python.
 
