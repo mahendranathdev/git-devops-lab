@@ -1,6 +1,6 @@
 # Git HEAD and detached HEAD
 
-[Home](README.md) · [Command handbook](COMMANDS.md) · [Practice lab](#practice-lab) · [Recovery](#recover-a-detached-commit) · [Quick reference](#quick-reference)
+[Home](../README.md) · [Command handbook](COMMANDS.md) · [Practice lab](#practice-lab) · [Recovery](#recover-a-detached-commit) · [Quick reference](#quick-reference)
 
 **HEAD answers “What do I have checked out?”** Normally it names a local branch, and that branch points to a commit. When detached, HEAD points directly to a commit. The difference matters when you make your next commit.
 
