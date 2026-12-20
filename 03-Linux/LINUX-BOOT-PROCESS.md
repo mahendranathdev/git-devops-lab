@@ -1,6 +1,6 @@
 # Linux Boot Process for DevOps Engineers
 
-[Home](README.md) · [Operating systems](OPERATING-SYSTEMS.md) · [Troubleshooting](#troubleshooting)
+[Home](../README.md) · [Operating systems](OPERATING-SYSTEMS.md) · [Troubleshooting](#troubleshooting)
 
 **What happens between pressing the power button and seeing a login prompt?** On a typical Rocky Linux or RHEL server, firmware selects a boot path. GRUB2 loads the kernel and an early filesystem into memory. Early userspace finds the real root filesystem. The system then starts the services needed for login.
 
