@@ -1,16 +1,68 @@
-# Git & GitHub for DevOps
+# DevOps Lab
 
-[167 command examples](COMMANDS.md) · [31 video chapters](VIDEO.md) · [20 interview answers](INTERVIEW.md) · [Practical labs](LABS.md)
+Choose a topic or start with the [DevOps and AI roadmap](01-Roadmap/DEVOPS-ENGINEER-AI-ROADMAP.md). Open a lesson to read it on GitHub, or use its PDF for offline study.
 
-[Git HEAD and detached HEAD](HEAD.md) · Seven-step practice lab, diagrams and commit recovery
+[Roadmap](#roadmap) · [Git](#git) · [Linux](#linux) · [Python](#python) · [Bash](#bash) · [Containers](#containers)
 
-[Git reset, revert, fork, fetch and push](UNDO-AND-REMOTES.md) · Ten practice steps, diagrams and Linux flock
+Run lab commands from the repository root unless the lesson specifies another directory.
 
-[Git merge vs rebase and conflict resolution](MERGE-VS-REBASE.md) · Compare histories and resolve conflicts in a seven-step lab
+## Roadmap
 
-[Operating systems for DevOps](OPERATING-SYSTEMS.md) · 77 playlist entries, diagrams and Linux exercises
+- [DevOps and AI study plan](01-Roadmap/DEVOPS-ENGINEER-AI-ROADMAP.md) · [PDF](01-Roadmap/DEVOPS-ENGINEER-AI-ROADMAP.pdf)
 
-[Python and FastAPI for DevOps](PYTHON-FASTAPI.md) · Issue tracker, syntax, video chapters and tests
+## Git
+
+- [Git commands](02-Git/COMMANDS.md)
+- [HEAD and detached HEAD](02-Git/HEAD.md)
+- [Undo changes and work with remotes](02-Git/UNDO-AND-REMOTES.md)
+- [Merge, rebase and conflicts](02-Git/MERGE-VS-REBASE.md)
+- [Practice labs](02-Git/LABS.md)
+- [Interview questions](02-Git/INTERVIEW.md)
+- [Video chapters](02-Git/VIDEO.md)
+
+## Linux
+
+- [Operating systems](03-Linux/OPERATING-SYSTEMS.md)
+- [Boot process](03-Linux/LINUX-BOOT-PROCESS.md)
+- [Process management](03-Linux/LINUX-PROCESS-MANAGEMENT.md)
+- [systemd and services](03-Linux/LINUX-SYSTEMD-AND-SERVICE-MANAGEMENT.md)
+- [Filesystems and inodes](03-Linux/LINUX-FILESYSTEMS-AND-INODES.md)
+- [Disk management and LVM](03-Linux/LINUX-DISK-MANAGEMENT-AND-LVM.md)
+- [Networking](03-Linux/LINUX-NETWORKING.md)
+- [Memory management](03-Linux/LINUX-MEMORY-MANAGEMENT.md)
+- [Memory and swap](03-Linux/LINUX-MEMORY-AND-SWAP.md) · [PDF](03-Linux/LINUX-MEMORY-AND-SWAP.pdf)
+- [CPU and load average](03-Linux/LINUX-CPU-AND-LOAD-AVERAGE.md) · [PDF](03-Linux/LINUX-CPU-AND-LOAD-AVERAGE.pdf)
+- [Disk I/O and troubleshooting](03-Linux/LINUX-DISK-IO-AND-TROUBLESHOOTING.md) · [PDF](03-Linux/LINUX-DISK-IO-AND-TROUBLESHOOTING.pdf)
+- [Logging and troubleshooting](03-Linux/DEVOPS-LOGGING-AND-TROUBLESHOOTING.md) · [PDF](03-Linux/DEVOPS-LOGGING-AND-TROUBLESHOOTING.pdf)
+
+## Python
+
+- [Python and FastAPI](04-Python/PYTHON-FASTAPI.md)
+
+## Bash
+
+- [Bash automation](05-Bash/DEVOPS-BASH-AUTOMATION.md) · [PDF](05-Bash/DEVOPS-BASH-AUTOMATION.pdf)
+
+## Containers
+
+- [Namespaces, cgroups, Docker and Kubernetes](06-Containers/DEVOPS-NAMESPACES-CGROUPS-DOCKER-KUBERNETES.md) · [PDF](06-Containers/DEVOPS-NAMESPACES-CGROUPS-DOCKER-KUBERNETES.pdf)
+- [Docker and Jenkins lab](06-Containers/DEVOPS-LINUX-DOCKER-JENKINS.md) · [PDF](06-Containers/DEVOPS-LINUX-DOCKER-JENKINS.pdf)
+
+---
+
+## Git & GitHub for DevOps
+
+[167 command examples](02-Git/COMMANDS.md) · [31 video chapters](02-Git/VIDEO.md) · [20 interview answers](02-Git/INTERVIEW.md) · [Practical labs](02-Git/LABS.md)
+
+[Git HEAD and detached HEAD](02-Git/HEAD.md) · Seven-step practice lab, diagrams and commit recovery
+
+[Git reset, revert, fork, fetch and push](02-Git/UNDO-AND-REMOTES.md) · Ten practice steps, diagrams and Linux flock
+
+[Git merge vs rebase and conflict resolution](02-Git/MERGE-VS-REBASE.md) · Compare histories and resolve conflicts in a seven-step lab
+
+[Operating systems for DevOps](03-Linux/OPERATING-SYSTEMS.md) · 77 playlist entries, diagrams and Linux exercises
+
+[Python and FastAPI for DevOps](04-Python/PYTHON-FASTAPI.md) · Issue tracker, syntax, video chapters and tests
 
 ## What does Git actually save?
 
@@ -57,16 +109,16 @@ git status --short
 
 ## Choose a command by task
 
-1. [Install and configure](COMMANDS.md#install-and-configure)
-2. [Start and inspect](COMMANDS.md#start-and-inspect)
-3. [Choose changes and commit](COMMANDS.md#choose-changes-and-commit)
-4. [Read history and compare](COMMANDS.md#read-history-and-compare)
-5. [Unstage, undo and recover](COMMANDS.md#unstage-undo-and-recover)
-6. [Files and exclusions](COMMANDS.md#files-and-exclusions)
-7. [Branches and merges](COMMANDS.md#branches-and-merges)
-8. [Remotes and synchronization](COMMANDS.md#remotes-and-synchronization)
-9. [Pause, replay and release](COMMANDS.md#pause-replay-and-release)
-10. [GitHub CLI](COMMANDS.md#github-cli)
+1. [Install and configure](02-Git/COMMANDS.md#install-and-configure)
+2. [Start and inspect](02-Git/COMMANDS.md#start-and-inspect)
+3. [Choose changes and commit](02-Git/COMMANDS.md#choose-changes-and-commit)
+4. [Read history and compare](02-Git/COMMANDS.md#read-history-and-compare)
+5. [Unstage, undo and recover](02-Git/COMMANDS.md#unstage-undo-and-recover)
+6. [Files and exclusions](02-Git/COMMANDS.md#files-and-exclusions)
+7. [Branches and merges](02-Git/COMMANDS.md#branches-and-merges)
+8. [Remotes and synchronization](02-Git/COMMANDS.md#remotes-and-synchronization)
+9. [Pause, replay and release](02-Git/COMMANDS.md#pause-replay-and-release)
+10. [GitHub CLI](02-Git/COMMANDS.md#github-cli)
 
 ## Run the practical labs
 
