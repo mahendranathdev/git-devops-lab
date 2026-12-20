@@ -1,6 +1,6 @@
 # Git and GitHub command handbook
 
-[Home](README.md) · [Interview practice](INTERVIEW.md) · [Labs](LABS.md)
+[Home](../README.md) · [Interview practice](INTERVIEW.md) · [Labs](LABS.md)
 
 Each section has a worked example and a command table. Choose individual rows as needed. Replace example names, paths and commit IDs. Never paste a whole reference table into a shell.
 
@@ -126,7 +126,7 @@ R -->|git merge origin/main| L
 I -->|git restore file| W
 ```
 
-Run the [README exercise](README.md) first. Continue in that temporary folder.
+Run the [README exercise](../README.md) first. Continue in that temporary folder.
 
 ```bash
 git diff -- server.txt
@@ -318,7 +318,7 @@ git check-ignore -v demo.log
 git commit -m "Keep generated logs local"
 ```
 
-The file still prints sample. Git stages its removal from the next snapshot. See the [DevOps ignore file](.gitignore) for Terraform state, environment files, keys and logs. Keep the provider lock file tracked. If a credential was committed, rotate it because older snapshots retain the data.
+The file still prints sample. Git stages its removal from the next snapshot. See the [DevOps ignore file](../.gitignore) for Terraform state, environment files, keys and logs. Keep the provider lock file tracked. If a credential was committed, rotate it because older snapshots retain the data.
 
 ### Command reference
 
@@ -355,7 +355,7 @@ D -->|Conflicting values| E["Choose port and stage app.conf"]
 E --> F["Merge commit on main"]
 ```
 
-Run [conflict.sh](conflict.sh) from the cloned handbook to see this case. It works inside a new temporary repository. During a real merge, inspect the file before choosing a value. HEAD is the current side of this ordinary merge.
+Run [conflict.sh](../conflict.sh) from the cloned handbook to see this case. It works inside a new temporary repository. During a real merge, inspect the file before choosing a value. HEAD is the current side of this ordinary merge.
 
 ```bash
 git status --short
