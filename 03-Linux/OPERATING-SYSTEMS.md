@@ -1,6 +1,6 @@
 # Operating systems for Linux and DevOps
 
-[Neso Academy playlist](https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O) · [Repository home](README.md) · 77 entries · 10 Linux labs
+[Neso Academy playlist](https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O) · [Repository home](../README.md) · 77 entries · 10 Linux labs
 
 **How to study**  Start with the diagram, read one explanation and predict the example before opening it. Use the video links to replay a step. Run the labs in a Linux Bash terminal with procps and Python 3. No root access is needed.
 
