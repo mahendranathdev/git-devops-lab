@@ -1,6 +1,6 @@
 # Git merge vs rebase and conflict resolution
 
-[Home](README.md) · [HEAD](HEAD.md) · [Undo and remotes](UNDO-AND-REMOTES.md) · [Practice lab](#practice-lab) · [Conflict checklist](#conflict-checklist) · [Team workflow](#team-workflow)
+[Home](../README.md) · [HEAD](HEAD.md) · [Undo and remotes](UNDO-AND-REMOTES.md) · [Practice lab](#practice-lab) · [Conflict checklist](#conflict-checklist) · [Team workflow](#team-workflow)
 
 **The decision** is whether to keep the existing commits connected by a merge or replay a branch’s changes on a new base. Both can produce exactly the same files. The history tells a different story.
 
