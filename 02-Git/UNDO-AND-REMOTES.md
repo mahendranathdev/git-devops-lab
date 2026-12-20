@@ -1,6 +1,6 @@
 # Git reset, revert, fork, fetch and push
 
-[Home](README.md) · [HEAD explained](HEAD.md) · [Undo lab](#undo-lab) · [Remote lab](#remote-lab) · [Linux flock](#linux-flock)
+[Home](../README.md) · [HEAD explained](HEAD.md) · [Undo lab](#undo-lab) · [Remote lab](#remote-lab) · [Linux flock](#linux-flock)
 
 A deployment config used port 8080. Your last commit changed it to 9090. You need to undo that decision. **Should the change stay ready to commit, stay only in your editor, disappear from your files, or be reversed in shared history?** That question selects the command.
 
