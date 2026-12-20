@@ -1,6 +1,6 @@
 # Linux Memory Management for DevOps Engineers
 
-[Home](README.md) · [Previous chapter · Process management](LINUX-PROCESS-MANAGEMENT.md) · [Practice lab](#8-read-only-lab) · [Interview practice](#9-interview-questions-and-answers)
+[Home](../README.md) · [Previous chapter · Process management](LINUX-PROCESS-MANAGEMENT.md) · [Practice lab](#8-read-only-lab) · [Interview practice](#9-interview-questions-and-answers)
 
 ## 1. From PID to memory
 
