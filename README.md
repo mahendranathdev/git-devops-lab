@@ -45,6 +45,9 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 ## Containers
 
+- [Docker interview guide · 40 questions, commands, VMs, Dockerfile and troubleshooting](06-Containers/DOCKER-INTERVIEW-GUIDE.md) · [PDF](06-Containers/DOCKER-INTERVIEW-GUIDE.pdf)
+- [Docker Day 1 · FastAPI lab](06-Containers/DOCKER-DAY-01.md) · [PDF](06-Containers/DOCKER-DAY-01.pdf)
+
 - [Namespaces, cgroups, Docker and Kubernetes](06-Containers/DEVOPS-NAMESPACES-CGROUPS-DOCKER-KUBERNETES.md) · [PDF](06-Containers/DEVOPS-NAMESPACES-CGROUPS-DOCKER-KUBERNETES.pdf)
 - [Docker and Jenkins lab](06-Containers/DEVOPS-LINUX-DOCKER-JENKINS.md) · [PDF](06-Containers/DEVOPS-LINUX-DOCKER-JENKINS.pdf)
 
