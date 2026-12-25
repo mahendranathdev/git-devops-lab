@@ -55,6 +55,8 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 - [01 · AWS foundations, Floci and 20 interview answers](07-AWS/AWS-FOUNDATIONS.md) · [PDF](07-AWS/AWS-FOUNDATIONS.pdf)
 - [02 · AWS architecture, VPC, hybrid networking, governance and 20 interview answers](07-AWS/AWS-ARCHITECTURE.md) · [PDF](07-AWS/AWS-ARCHITECTURE.pdf)
+- [03 · Cloud DevOps workbook · practical labs, hiring signals and 60 more interview answers](07-AWS/DEVOPS-WORKBOOK.md) · [PDF](07-AWS/DEVOPS-WORKBOOK.pdf)
+- [Python rollback drill](07-AWS/cloud-drill.py) · Run `python3 07-AWS/cloud-drill.py` locally. [Terraform subnet exercise](07-AWS/network/main.tf) · See workbook section 4.
 - [Local Floci S3 exercise](07-AWS/floci-s3-lab.sh) · Run `bash 07-AWS/floci-s3-lab.sh` on the Floci host after reading section 6 of AWS foundations.
 
 ---
