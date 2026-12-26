@@ -53,6 +53,8 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 ## AWS
 
+**[14-day practical workbook · 160 interview answers across the course](07-AWS/AWS-14-DAY-WORKBOOK.md)**
+
 **[All 20 AWS DevOps lessons · practical commands, diagrams and interview answers](07-AWS/AWS-ALL-TOPICS.md)**
 
 **[Start here · Cloud DevOps study notes, 14-day plan and incident interviews](07-AWS/CLOUD-DEVOPS-STUDY-GUIDE.md)**
@@ -63,6 +65,7 @@ Run lab commands from the repository root unless the lesson specifies another di
 - [04 · AWS services reference and operational checks](07-AWS/AWS-SERVICES-REFERENCE.md)
 - [05 · AWS production system design, diagrams and 20 interview answers](07-AWS/AWS-SYSTEM-DESIGN.md)
 - [06 · AWS IAM, production troubleshooting and 20 interview answers](07-AWS/AWS-IAM.md) · [Floci IAM lab](07-AWS/floci-iam-lab.sh)
+- [07 · AWS VPC, seven-step Floci lab and 20 interview answers](07-AWS/AWS-VPC.md) · [VPC lab script](07-AWS/floci-vpc-lab.sh)
 - [Python rollback drill](07-AWS/cloud-drill.py) · Run `python3 07-AWS/cloud-drill.py` locally. [Terraform subnet exercise](07-AWS/network/main.tf) · See workbook section 4.
 - [Local Floci S3 exercise](07-AWS/floci-s3-lab.sh) · Run `bash 07-AWS/floci-s3-lab.sh` on the Floci host after reading section 6 of AWS foundations.
 
