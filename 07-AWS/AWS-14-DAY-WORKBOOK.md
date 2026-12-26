@@ -2,24 +2,26 @@
 
 [All topic notes](AWS-ALL-TOPICS.md) · [More incident practice](DEVOPS-WORKBOOK.md) · [Architecture](AWS-ARCHITECTURE.md)
 
+**280 interview questions with answers across 14 linked lessons.** Open the day links for the complete labs and all 20 answers per day. The short reviews below repeat the first ten for Days 3–14.
+
 Each day, read the lesson, reproduce the exercise, then explain the incident aloud without looking at the answers. Run local examples from the repository root in a disposable practice environment. Replace placeholders with lab values. Use only approved environments and sanitize evidence before publishing. A study day can take more than one session.
 
 | Day | Topic | Interview answers |
 |---|---|---|
 |1|[IAM and STS](AWS-IAM.md)|20|
 |2|[VPC networking](AWS-VPC.md)|20|
-|3|EC2 and Linux operations|10|
-|4|EBS, S3 and EFS|10|
-|5|Load balancing and Auto Scaling|10|
-|6|Route 53, ACM and RDS|10|
-|7|Terraform foundations|10|
-|8|Terraform state and safe changes|10|
-|9|Jenkins and continuous integration|10|
-|10|CI/CD, ECR and ECS|10|
-|11|Kubernetes and EKS|10|
-|12|Monitoring, logging and SRE|10|
-|13|Security and disaster recovery|10|
-|14|System design and mock interview|10|
+|3|[EC2 and Linux operations](AWS-EC2.md)|20|
+|4|[EBS, S3 and EFS](DAY-04-STORAGE.md)|20|
+|5|[Load balancing and Auto Scaling](DAY-05-LOAD-BALANCING.md)|20|
+|6|[Route 53, ACM and RDS](DAY-06-DNS-RDS.md)|20|
+|7|[Terraform foundations](DAY-07-TERRAFORM.md)|20|
+|8|[Terraform state and safe changes](DAY-08-TERRAFORM-STATE.md)|20|
+|9|[Jenkins and continuous integration](DAY-09-JENKINS.md)|20|
+|10|[CI/CD, ECR and ECS](DAY-10-ECS.md)|20|
+|11|[Kubernetes and EKS](DAY-11-KUBERNETES.md)|20|
+|12|[Monitoring, logging and SRE](DAY-12-MONITORING.md)|20|
+|13|[Security and disaster recovery](DAY-13-SECURITY-DR.md)|20|
+|14|[System design and mock interview](DAY-14-SYSTEM-DESIGN.md)|20|
 
 ## Day 1 · IAM
 
