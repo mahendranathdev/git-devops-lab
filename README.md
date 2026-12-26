@@ -53,6 +53,8 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 ## AWS
 
+**[All 14 days in one handbook](07-AWS/AWS-HANDBOOK.md)** · [Practice log and interview scorecard](07-AWS/AWS-PRACTICE-LOG.md)
+
 **[14-day practical workbook · 280 interview answers across the course](07-AWS/AWS-14-DAY-WORKBOOK.md)**
 
 **[All 20 AWS DevOps lessons · practical commands, diagrams and interview answers](07-AWS/AWS-ALL-TOPICS.md)**
