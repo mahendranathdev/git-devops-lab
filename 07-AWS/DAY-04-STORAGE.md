@@ -15,6 +15,10 @@ B -->|Shared files| G[EFS mount target]
 ```
 
 | Service | Storage interface | Typical use | First diagnostic |
+|---|---|---|---|
+| S3 | Object API | Reports and backups | Caller, bucket, object key and policy |
+| EBS | Block device in an AZ | VM root or data disk | Device, partition, LVM and filesystem sizes |
+| EFS | Shared NFS filesystem | Shared application files | Mount target, DNS, NFS port 2049 and file permissions |
 
 ## Guided lab
 
