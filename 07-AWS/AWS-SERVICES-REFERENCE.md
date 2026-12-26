@@ -6,8 +6,7 @@ Study order: networking, IAM, compute, storage, databases, containers, CI/CD, ob
 
 | Service | Purpose / when to use | First operational check |
 |---|---|---|
-| EC2 | VMs with OS control | inspect instance status and cloud-init |
-|  use Auto Scaling for replaceable nodes | See preceding service guidance | Review documented limits and failure modes |
+| EC2 | VMs with OS control | inspect instance status and cloud-init. Use Auto Scaling for replaceable nodes |
 | Lambda | event-driven functions | check timeout, concurrency and execution role |
 | Lightsail | simplified VM hosting | use for small predictable workloads |
 | Batch | queued batch jobs | inspect job dependencies and compute capacity |
@@ -141,8 +140,7 @@ Study order: networking, IAM, compute, storage, databases, containers, CI/CD, ob
 
 | Service | Purpose / when to use | First operational check |
 |---|---|---|
-| Budgets | budget alerts | check thresholds |
-|  alerts are not spending caps | See preceding service guidance | Review documented limits and failure modes |
+| Budgets | budget alerts | check thresholds. Alerts are not spending caps |
 | Cost Explorer | cost analysis | group by service, account and tags |
 | Compute Optimizer | resource sizing recommendations | validate performance before resizing |
 | Savings Plans | usage commitment discounts | review utilization and commitment risk |
