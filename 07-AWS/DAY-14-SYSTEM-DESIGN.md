@@ -19,7 +19,7 @@ W --> S[S3]
 
 API Gateway handles HTTP entry, routing and authorization. Lambda runs code in response to events. Every concurrent execution consumes capacity. Size timeouts and retries around downstream limits. Reused execution environments can cache clients, but durable state belongs in external storage.
 
-```mermaid
+SQS buffers requests for the export worker. Store a stable job ID and acknowledge a message only after durable completion. Retry transient faults with backoff and move repeated failures to a dead-letter queue. Use SNS to fan out completion notifications when multiple consumers need the result.
 
 Use Cost Explorer to group spend by service, Region and usage type. Add owner and environment tags, budgets and anomaly notifications. Compare on-demand flexibility, commitments for predictable baseline usage and Spot for interruption-tolerant work. A budget alert is not a hard spending ceiling.
 
