@@ -287,6 +287,30 @@ SQS buffers messages. SNS distributes publications to subscribers. EventBridge r
 - **Incident** • Oldest message age rises. Compare incoming rate, successful completions, visibility timeout, downstream throttling and dead-letter count. Resolve the fault before redriving messages.
 - **Interview 15. How long to drain 12,000 messages?** With 50 completions and 30 arrivals per second, net drain is 20 per second. Allow about 600 seconds if rates stay constant.
 
+#### Bonus interview drill · Lambda processing SQS batches
+
+Your issue tracker queues exports. A standard queue delivers jobs A, B and C in one batch. A and C finish, but B has invalid input. Use this incident to practise explaining the failure, the fix and how you would verify it.
+
+1. **Why did A and C run twice?** By default, a failed invocation makes the whole batch eligible for retry after the visibility timeout. Check whether the same message IDs returned with higher `ApproximateReceiveCount` values.
+2. **How would you retry only B?** Enable `ReportBatchItemFailures` on the event source mapping. Catch errors per record and return the failed SQS message IDs. If B's message ID is `id-b`, return the following response.
+
+   ```json
+   {"batchItemFailures":[{"itemIdentifier":"id-b"}]}
+   ```
+
+3. **What if the handler throws after building that response?** Lambda receives no successful response and treats the entire batch as failed. Test both a caught record error and an uncaught invocation error.
+4. **What changes for a FIFO queue with all three jobs in one message group?** Stop at B. Return B and the unprocessed C as failures so C cannot overtake B.
+5. **The function timeout is 30 seconds with no batching window. What visibility timeout would you start with?** AWS recommends at least six times the function timeout, so use at least 180 seconds here. This allows time for throttling retries.
+6. **Can you set the function timeout to 60 seconds while queue visibility is 45 seconds?** Lambda rejects this combination when creating or updating the mapping. Increase visibility first or shorten the function timeout if the work fits.
+7. **Where should a permanently invalid B go?** Configure a dead-letter queue in the source queue's redrive policy. AWS recommends starting with a maxReceiveCount of at least five. Inspect a sanitized failure sample and fix the input or consumer before replay.
+8. **Why might the function show zero errors while jobs keep failing?** A valid partial response can count as a successful invocation. Publish a failed-record count and watch queue age and dead-letter queue depth alongside Lambda errors.
+9. **Can the queue and function live in different accounts or Regions?** Different accounts can work with the required permissions. Both resources must be in the same Region. Check their ARNs before debugging the handler.
+10. **How would you prove the fix?** In a disposable standard queue, send three test jobs and make B fail once. Confirm they arrived together in the first invocation. Trace the retry by message ID and verify one durable export per job. Keep duplicate protection because delivery can still repeat.
+
+**Practice without AWS** · Write the failed IDs for the standard and FIFO cases before reading the answers. Then explain why a handler timeout changes the outcome.
+
+**AWS references** · [SQS event source configuration](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html) · [Partial batch responses and failure handling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)
+
 ### 16 Backups, disaster recovery and resilience
 
 RPO is tolerable data loss measured in time. RTO is tolerable recovery time. Compare backup and restore, pilot light, warm standby and active-active approaches by cost and tested recovery. Replication can copy a bad deletion.
