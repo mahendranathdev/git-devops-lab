@@ -1,6 +1,6 @@
 # Day 14 · System design and mock interview
 
-[Previous day](DAY-13-SECURITY-DR.md) · [Course index](AWS-14-DAY-WORKBOOK.md) · [Design reference](AWS-SYSTEM-DESIGN.md) · [Interview practice](#20-interview-questions)
+[Previous day](DAY-13-SECURITY-DR.md) · [Course index](AWS-14-DAY-WORKBOOK.md) · [Design reference](AWS-SYSTEM-DESIGN.md) · [Interview practice](#20-interview-questions) · [Timed incident drill](#timed-incident-drill)
 
 ## Architecture and operating principles
 
@@ -121,3 +121,45 @@ Start with users, traffic, peak load, latency, availability, data retention, cos
 19. **When avoid Kubernetes?** When a simpler managed runtime meets requirements and operational overhead is unjustified.
 
 20. **How do you close the interview?** Summarize trade-offs, remaining risks, failure recovery and what you would measure first.
+
+
+## Timed incident drill
+
+**Five minutes · Simulated production incident · No AWS account required**
+
+Your issue tracker runs behind an Application Load Balancer (ALB) in two Availability Zones. At 10:05 a release finishes. By 10:08 users can open the homepage but cannot reliably submit issues. A teammate suggests doubling the number of API replicas.
+
+| Evidence | Before release | After release |
+| --- | ---: | ---: |
+| POST /issues failures per 1,000 submissions | 2 | 180 |
+| ALB healthy targets | 6 of 6 | 6 of 6 |
+| HTTPCode_ELB_5XX_Count per minute | 0 | 0 |
+| HTTPCode_Target_5XX_Count per minute | 2 | 180 |
+| API replicas × workers per replica × pool limit per worker | 6 × 2 × 10 | 6 × 2 × 25 |
+| Observed API database connections | 95 | 229 |
+
+The database allows 260 connections. Other clients need 30. Each worker owns a separate pool with no overflow. The health check serves a static response. API logs show connection acquisition timeouts.
+
+**Answer aloud before opening the explanation.** Spend one minute describing impact, two minutes diagnosing the failure, one minute choosing a mitigation and one minute explaining how you would confirm recovery.
+
+<details>
+<summary>Model answers and scoring · one point per question</summary>
+
+1. **What is the impact?** Submission failures rose from 0.2% to 18%. Pause further rollout and tell responders which operation is affected. Avoid blanket retries because a timed-out write may already have committed.
+2. **Which layer returned the errors?** The targets returned 5xx responses. A static health check can still pass. Compare request IDs in ALB and application logs to confirm the affected route and release.
+3. **Does the arithmetic support the hypothesis?** The API budget is 260 − 30 = 230 connections. Potential demand rose from 120 to 300. The observed 229 is close to the budget. Pool limits are ceilings. Verify actual sessions by client, slow queries and lock waits before declaring a root cause.
+4. **Would you double replicas?** That raises potential demand to 600. Check whether the previous pool setting can be restored safely. If compatible, use a controlled rollback with limited overlap between old and new workers. Watch connections during replacement.
+5. **How do you prove recovery?** Check submission success, latency, acquisition timeouts and connection headroom under comparable traffic. Verify one authorized test submission produces exactly one stored issue. Add a deployment check for total pool capacity including rollout overlap.
+
+</details>
+
+**Second round** · If the database must also keep 50 connections free for emergencies, what is the largest equal pool limit across 12 workers? Calculate it before checking.
+
+<details>
+<summary>Capacity answer</summary>
+
+(260 − 30 − 50) ÷ 12 = 15 per worker at steady state. With one extra two-worker replica during rollout, the ceiling drops to 12 per worker because 180 ÷ 14 rounds down. Load-test before choosing a working limit.
+
+</details>
+
+[AWS reference for ALB metric definitions](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html)
