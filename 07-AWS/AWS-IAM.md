@@ -336,29 +336,162 @@ CloudTrail Event history covers management events. S3 object reads require appro
 
 ## 20 interview questions
 
-1. **What is IAM?** It controls identities and access to AWS resources. I describe a request as a principal performing an action on a resource under specific conditions.
-2. **Authentication versus authorization?** Authentication identifies the caller. Authorization checks what the caller may do. A successful STS identity lookup can coexist with an S3 denial.
-3. **What is the account root user?** It is the special identity associated with the account. Protect it with MFA, avoid access keys and reserve its use for tasks that require root.
-4. **User versus role?** A user is a persistent identity that can have long-lived credentials. A role is assumed to obtain a temporary session. I use roles for applications.
-5. **Can an IAM group assume a role?** A group distributes policies to users. A member calls STS as a principal. The group itself cannot assume roles or contain roles.
-6. **What does STS return?** Temporary access key ID, secret access key, session token and expiration. An SDK using a supported credential provider can refresh them automatically.
-7. **What is least privilege?** Grant only the actions, resources and conditions required. In this lab I grant GetObject under reports and test that listing and writing fail.
-8. **Trust policy versus permissions policy?** Trust determines who can obtain the role. Permissions determine what its session may do. I troubleshoot these as separate requests.
-9. **Implicit versus explicit deny?** Implicit denial results from missing permission. An applicable explicit Deny overrides a matching Allow. Adding another Allow cannot override that Deny.
-10. **Managed versus inline policy?** Managed policies are independent and reusable. Inline policies belong to one identity. Customer-managed policies give the team version control over the policy document in IAM.
-11. **What is a permissions boundary?** It sets a maximum for identity-based permissions. A team may create roles limited by a boundary, but the roles still need permission grants.
-12. **What is an SCP?** An Organizations guardrail limiting affected principals in member accounts. An administrator policy in a member account cannot override an applicable SCP denial.
-13. **How does cross-account access work?** Grant the caller permission to assume the target role and trust the caller in that role. After STS succeeds, evaluate the target session's resource access separately.
-14. **What is iam:PassRole?** It permits assigning a role to an AWS service during an operation such as creating a function. Restrict the role ARN and service to avoid delegating excessive power.
-15. **Why can I download an object but not list its bucket?** GetObject targets object ARNs. ListBucket targets a bucket ARN. The application might only need the first.
-16. **How should EC2 read S3?** Attach a scoped role through an instance profile. Use the SDK credential provider chain and verify the workload ARN. Keep permanent keys out of the image.
-17. **How do you connect GitHub Actions to AWS?** Configure OIDC federation with tightly scoped trust and a short-lived deployment role. Restrict repository and branch or environment, then verify the caller before deployment.
-18. **Which ECS role handles a failed image pull?** Start with the execution role for a Fargate task. Review ECR access and connectivity. The task role is for the running application's API requests.
-19. **What do you do after an access key leak?** Contain the credential immediately under the incident procedure, investigate usage and sessions, restore service safely, then remove exposed copies and prevent recurrence.
-20. **How do you prove an IAM change is safe?** Review the policy diff and validate it with IAM Access Analyzer. Test a required action and a prohibited action using the intended principal in a sandbox. Monitor the rollout and keep the previous policy available for rollback.
+Try answering each question aloud first. Then use the example to explain how you would check your answer on a real system.
+
+### 1. What is IAM?
+
+AWS Identity and Access Management (IAM) controls who can do what in an AWS account. I break a request into four parts: the principal, action, resource and conditions.
+
+For example, a session of the ReportReader role requests `s3:GetObject` on `arn:aws:s3:::example-bucket/reports/101.txt`. A production policy could also require the request to come through a particular VPC endpoint. When debugging, I write down those four details before changing permissions.
+
+### 2. Authentication versus authorization?
+
+Authentication establishes who made the request. Authorization checks whether that identity can perform the requested operation. A valid identity can have very limited access.
+
+In the lab, `floci sts get-caller-identity --query Arn` shows the identity signing the request. Even if it succeeds, listing the bucket may return AccessDenied. I check for `s3:ListBucket` on the bucket before changing any credentials. GetCallerIdentity itself requires no permission grant.
+
+### 3. What is the account root user?
+
+The root user is the account’s original identity. It has extensive authority, including some account operations that an IAM administrator cannot perform. It is separate from the Linux root user on an EC2 instance.
+
+I protect root sign-in with MFA, secure the recovery email and phone, avoid root access keys and monitor root use. For everyday administration I use federated access with an appropriate role. A request to deploy an application is no reason to sign in as root.
+
+### 4. User versus role?
+
+An IAM user is a persistent identity that can have a password or long-lived access keys. A role is a persistent set of trust and permission rules. Each session obtained by assuming it has temporary credentials.
+
+For people, I prefer federation through IAM Identity Center. For an EC2 application, I attach a role through an instance profile. Replacing the instance then requires no manual key distribution.
+
+### 5. Can an IAM group assume a role?
+
+No. A group distributes identity policies to IAM users. It has no credentials, cannot sign requests and cannot be the principal in a role trust policy. Groups can contain users only.
+
+In our lab, the Analysts group grants its members permission to request `sts:AssumeRole` on ReportReader. ReaderLab signs the request, and the role trusts ReaderLab. The resulting session ARN identifies the role and session name.
+
+### 6. What does STS return?
+
+AWS Security Token Service (STS) returns a temporary access key ID, secret access key, session token and expiration time from AssumeRole. The response also identifies the assumed role session. The caller must use the returned credentials to act as the role.
+
+The lab requests 900 seconds, or 15 minutes. Check the caller ARN before and after switching. Look for `assumed-role/ReportReader/practice`. A supported SDK role provider can refresh credentials automatically. Manually exported values expire and need replacement. Never print credentials to CI logs.
+
+### 7. What is least privilege?
+
+Least privilege means granting the smallest set of actions, resources and conditions needed to complete a task. I start with the application’s actual API calls, then test the limits of the policy.
+
+For a report reader that already knows the key, I allow `s3:GetObject` on `reports/*`. I verify the downloaded bytes, then try a private object, a write and a listing. A network error proves nothing about permissions. Each prohibited call should specifically return AccessDenied.
+
+### 8. Trust policy versus permissions policy?
+
+A role’s trust policy controls which principals may assume it and under what conditions. Its permissions policies specify what the role session can do, subject to other applicable policies.
+
+I first identify which call failed. If STS rejects AssumeRole, I inspect the caller, trust relationship and any required conditions. If STS succeeds but S3 rejects GetObject, I inspect the session ARN, object ARN, role and bucket policies, and any applicable KMS key permissions.
+
+```mermaid
+flowchart TD
+  A["ReaderLab requests ReportReader"] --> B{"STS allows AssumeRole?"}
+  B -->|No| C["Check caller and trust conditions"]
+  B -->|Yes| D["Use temporary credentials"]
+  D --> E{"S3 allows GetObject?"}
+  E -->|No| F["Check object path and effective permissions"]
+  E -->|Yes| G["Verify report content"]
+```
+
+### 9. Implicit versus explicit deny?
+
+An implicit deny means no applicable grant authorizes the request. An explicit deny is a matching Deny statement that overrides applicable allows.
+
+In the lab, reading `private/101.txt` fails because the read grant covers only `reports/*`. Uploading fails because the role explicitly denies PutObject. Adding an upload Allow leaves that denial in force. To change the outcome, review the matching Deny and its scope with the policy owner.
+
+### 10. Managed versus inline policy?
+
+Managed policies are independent policies that multiple users, groups or roles can share. AWS maintains AWS-managed policies. Your team controls customer-managed policies and can switch between retained versions. An inline policy belongs to one identity and is deleted with it.
+
+For a shared report-reading policy I prefer a customer-managed policy reviewed in Git. Before changing it, I check which roles use it because a new default version can affect every attachment. For a single disposable lab role, an inline policy is convenient.
+
+### 11. What is a permissions boundary?
+
+A permissions boundary is a managed policy that limits what identity-based policies can grant to an IAM user or role. It grants nothing on its own.
+
+Suppose a developer creates a role whose identity policy allows S3 reads and writes. If its boundary allows only reads, that identity policy can grant only reads. I also review resource policies, because a direct grant to a session ARN can follow different evaluation rules.
+
+### 12. What is an SCP?
+
+A service control policy (SCP) is an AWS Organizations policy that limits available permissions for affected principals in member accounts. It does not grant permissions. A matching SCP deny overrides AdministratorAccess in a member account.
+
+If a deployment works in one account but fails in another, I inspect policies inherited from the organization root, organizational units and account. For example, a Region restriction may block EC2 creation. SCPs do not restrict the management account or service-linked roles.
+
+### 13. How does cross-account access work?
+
+For cross-account AssumeRole, the source identity needs permission to call `sts:AssumeRole` on the destination role ARN. The destination role must trust the source principal. Any trust conditions must also be met.
+
+For example, a build role in account A assumes DeployRole in account B. I verify that GetCallerIdentity now shows account B and the expected session. If deployment then fails, I inspect the destination role’s permissions for the failed service action. The original build permissions do not carry over into the role session.
+
+### 14. What is iam:PassRole?
+
+`iam:PassRole` authorizes a caller to supply a role to an AWS service during an operation. The service later assumes that role. The caller does not receive the role’s temporary credentials.
+
+For example, a pipeline creating a Lambda function needs the relevant Lambda permission and PassRole on the approved execution role in the same account. I restrict the role ARN and use `iam:PassedToService` with `lambda.amazonaws.com`. The execution role must also trust Lambda. To audit this, inspect the CreateFunction event because PassRole is a permission check inside that operation.
+
+### 15. Why can I download an object but not list its bucket?
+
+S3 evaluates downloading and listing separately. Downloading a known key uses `s3:GetObject` on an object ARN. Listing keys uses `s3:ListBucket` on the bucket ARN.
+
+| Operation | IAM action | Example resource |
+|---|---|---|
+| Read a report | `s3:GetObject` | `arn:aws:s3:::example-bucket/reports/*` |
+| Discover keys | `s3:ListBucket` | `arn:aws:s3:::example-bucket` |
+
+If the app must discover reports, I add a limited listing grant using an `s3:prefix` condition for the requested reports prefix. If it already knows the key, a failed listing can be the correct result.
+
+### 16. How should EC2 read S3?
+
+I attach an instance profile containing a role that trusts EC2. I grant the role access to the necessary S3 objects. The SDK’s default credential chain can retrieve temporary credentials through the instance metadata service and refresh them.
+
+I require IMDSv2 and check the caller ARN from the application environment. If it shows an unexpected user, I look for environment credentials overriding the role. For a timeout, I check DNS and the network path to S3. For a 403, I check the policy and object key.
+
+### 17. How do you connect GitHub Actions to AWS?
+
+I configure GitHub as an OpenID Connect (OIDC) provider in AWS. The workflow requests an identity token and exchanges it through STS AssumeRoleWithWebIdentity for short-lived deployment credentials.
+
+For a main-branch workflow using the standard GitHub subject format, I restrict the trust policy’s audience to `sts.amazonaws.com` and subject to `repo:mahendranathdev/git-devops-lab:ref:refs/heads/main`. An environment-based job uses a different subject, such as `repo:mahendranathdev/git-devops-lab:environment:production`. I protect that environment and verify the actual subject format.
+
+The job needs `id-token: write` to request its token. AWS permissions come from the role. Before deployment, I verify the expected account and role ARN.
+
+### 18. Which ECS role handles a failed image pull?
+
+For a Fargate task pulling a private ECR image, I check the task execution role. ECS uses it for startup operations such as pulling images and sending configured logs. The task role provides credentials to the running application.
+
+I read the stopped reason first. For an authorization error, I check the execution role and ECR repository policy. For a timeout, I check DNS, outbound HTTPS and routes to ECR and S3. For a missing image, I verify the repository, Region and image tag or digest.
+
+### 19. What do you do after an access key leak?
+
+I treat an exposed key as compromised, even if the Git commit disappears. My first priority is to contain access and preserve evidence.
+
+1. Notify the incident owner, identify the key’s principal and deactivate the exposed long-lived key promptly. Coordinate a safe workload cutover.
+2. Review CloudTrail across relevant Regions and accounts for use of the key, role assumptions, new credentials and infrastructure changes. Check relevant data events where available.
+3. Investigate temporary sessions separately. Disabling the original access key may leave issued sessions usable. Revoke affected sessions where supported and assess the impact on other workloads.
+4. Restore service using a scoped role where possible. Verify the application and remove the retired key.
+5. Remove exposed copies from Git history, CI logs and artifacts through a coordinated cleanup. Enable secret scanning and document the timeline.
+
+### 20. How do you prove an IAM change is safe?
+
+I define what must work and what must remain blocked before changing the policy. I review the diff, validate it with IAM Access Analyzer and test under the actual intended identity in a sandbox. Validation alone cannot prove runtime behavior.
+
+For ReportReader, I expect one successful download and three denials. I record the caller ARN and results, deploy to a limited set of workloads, monitor access errors and keep the previous policy ready for rollback.
+
+**Practice from the repository root**
+
+```bash
+bash 07-AWS/floci-iam-lab.sh
+```
+
+The script starts a disposable Floci container on port 14566 and checks policy enforcement. If it cannot confirm enforcement, investigate the emulator setup before interpreting the test. Repeat critical checks in an authorized AWS sandbox before a production rollout.
 
 ## References and further practice
 
+- [STS AssumeRole CLI](https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html)
+- [Passing roles to services](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)
+- [IAM Access Analyzer policy validation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html)
 - [Floci IAM and enforcement](https://floci.io/floci/services/iam/) and [STS](https://floci.io/floci/services/sts/)
 - [AWS IAM security practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 - [Policy evaluation rules](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html)
