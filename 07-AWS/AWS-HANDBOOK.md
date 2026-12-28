@@ -4,6 +4,8 @@
 
 This handbook follows one issue-tracking service from access control through deployment and recovery. Each day combines the lesson, practical commands, troubleshooting and interview practice. Use the links below to jump straight to a day or its questions.
 
+[20 AWS CLI commands](AWS-CLI.md) · [What if you forget a command during an interview?](AWS-CLI.md#what-if-you-forget-a-command-during-an-interview)
+
 ## Course map
 
 | Day | Lesson | Practice environment | Interview |
