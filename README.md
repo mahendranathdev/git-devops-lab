@@ -53,6 +53,8 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 ## AWS
 
+[EC2 role and S3 AccessDenied lab](07-AWS/EC2-IAM-S3-LAB.md) · [PDF](07-AWS/EC2-IAM-S3-LAB.pdf)
+
 **[All 14 days in one handbook](07-AWS/AWS-HANDBOOK.md)** · [Practice log and interview scorecard](07-AWS/AWS-PRACTICE-LOG.md)
 
 **[14-day practical workbook · 280 interview answers across the course](07-AWS/AWS-14-DAY-WORKBOOK.md)**
