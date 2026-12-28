@@ -6,6 +6,25 @@ Start with the task. Say what you want to find, choose the service, then choose 
 
 **Practice locally.** These examples use standard AWS CLI syntax. For your existing Floci lab, replace the first word `aws` with your `floci` Bash function after checking that it points to `http://127.0.0.1:4566`. Run `floci sts get-caller-identity` first. A function that forces the test credentials on every call will keep using the emulator's root identity, even after you export role credentials.
 
+## How much AWS CLI should you learn?
+
+For now, remember these **10 essential commands**. Practice one at a time and explain what you expect to see.
+
+```bash
+aws sts get-caller-identity
+aws iam list-users
+aws iam list-roles
+aws s3 ls
+aws s3 cp
+aws ec2 describe-instances
+aws ec2 describe-vpcs
+aws ec2 describe-security-groups
+aws eks list-clusters
+aws logs describe-log-groups
+```
+
+**Practice tip:** `aws s3 cp` needs a source and a destination. To preview an upload without transferring data, use `aws s3 cp test.txt s3://devops-practice/ --dryrun` with an existing local file.
+
 ## 20 commands for DevOps interviews
 
 Cover the command column and try to recall each operation from the task. Commands 7 and 8 can change data. The examples use `--dryrun` to preview transfers. Replace the sample paths and bucket with your own lab resources.
