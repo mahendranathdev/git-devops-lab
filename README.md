@@ -55,6 +55,8 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 [S3 versioning and file recovery · Console walkthrough, diagrams and 20 interview answers](07-AWS/S3-VERSIONING-AND-RECOVERY.md)
 
+[S3 Lifecycle, storage classes and Glacier · Console lab, cost comparison and 20 interview answers](07-AWS/S3-LIFECYCLE-AND-GLACIER.md)
+
 **[AWS console practice · 14 days, S3 recovery and 20 interview answers](07-AWS/AWS-CONSOLE-PRACTICE.md)**
 
 [EC2 role and S3 AccessDenied lab](07-AWS/EC2-IAM-S3-LAB.md) · [PDF](07-AWS/EC2-IAM-S3-LAB.pdf)
