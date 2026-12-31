@@ -196,7 +196,7 @@ Copy this checklist into your private lab log. Mark a task complete only after y
 - [ ] Only the marker removed and V4 visible again
 - [ ] Storage reviewed and retention decision recorded
 
-**Next practical:** Design a lifecycle rule for a disposable prefix. Review which noncurrent versions would expire before enabling any automatic deletion.
+**Next practical** · [S3 Lifecycle, storage classes and Glacier · Console lab, cost comparison and 20 interview answers](S3-LIFECYCLE-AND-GLACIER.md)
 
 ## AWS references
 
