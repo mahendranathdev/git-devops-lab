@@ -74,6 +74,8 @@ Do not open SSH to the entire internet. A single /32 source is a plausible expla
 
 ### First exercise · Restore an earlier file in the console
 
+[S3 versioning and file recovery · Console walkthrough, diagrams and 20 interview answers](S3-VERSIONING-AND-RECOVERY.md)
+
 **No EC2 instance is needed.** Leave the original `test.txt` alone.
 
 1. In S3 → General purpose buckets, open your existing private lab bucket. Under Objects verify the spelling and case of `test.txt`. Under Permissions confirm Block Public Access is on.
