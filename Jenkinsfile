@@ -1,17 +1,17 @@
 pipeline {
-    agent any
+    agent { label 'python312' }
 
     stages {
         stage('Check Environment') {
             steps {
-                sh 'python3 --version'
+                sh '/bin/python3.12 --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
                 sh '''
-                    python3 -m venv .venv
+                    /bin/python3.12 -m venv .venv
                     .venv/bin/python -m pip install -r fastapi-requirements.txt
                 '''
             }
