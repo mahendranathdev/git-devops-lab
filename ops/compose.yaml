@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: ops/Dockerfile
+    ports:
+      - "127.0.0.1:18080:8000"
+    volumes:
+      - issues:/home/api/.fastapi-study
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request as u; assert json.load(u.urlopen('http://127.0.0.1:8000/', timeout=2))['status']=='ok'"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+volumes:
+  issues: {}
