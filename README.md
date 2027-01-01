@@ -45,6 +45,13 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 ## Containers
 
+**Jenkins from scratch** · [Beginner lesson](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/JENKINS-FROM-SCRATCH.md) · [8-page PDF](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/JENKINS-FROM-SCRATCH.pdf)
+
+Learn where to add a node, write a first Jenkinsfile, extend CI with a deployment parameter and practice 20 interview questions. **Lab status on 1 January 2027**  
+ Poll SCM was tested and then switched off. Start builds manually.
+
+[Full Jenkinsfile](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/Jenkinsfile) · [Agent service](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/ops/jenkins-fastapi.service) · [Dockerfile](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/ops/Dockerfile) · [Build exclusions](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/ops/Dockerfile.dockerignore) · [Compose](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/ops/compose.yaml)
+
 **FastAPI delivery lab** · [Step-by-step guide and troubleshooting](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/FASTAPI-JENKINS-RUNBOOK.md) · [9-page PDF](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/FASTAPI-JENKINS-RUNBOOK.pdf)
 
 Reproduce the Jenkins agent setup, run seven tests, deploy with Docker Compose and verify SCM polling. Section 8 explains the errors we encountered. Section 9 covers recovery.
