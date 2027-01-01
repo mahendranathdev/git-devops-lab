@@ -8,7 +8,7 @@ User=jenkins-agent
 WorkingDirectory=/home/jenkins-agent/agent
 EnvironmentFile=/etc/jenkins-fastapi/agent.env
 LoadCredential=secret:/etc/jenkins-fastapi/secret
-ExecStart=/usr/bin/java -jar /home/jenkins-agent/agent.jar -url ${JENKINS_URL} -secret @%d/secret -name "fastapi dash agent" -webSocket -workDir /home/jenkins-agent/agent
+ExecStart=/usr/bin/java -jar /home/jenkins-agent/agent/agent.jar -url ${JENKINS_URL} -secret @%d/secret -name "fastapi dash agent" -webSocket -workDir /home/jenkins-agent/agent
 Restart=always
 RestartSec=10
 
