@@ -2,7 +2,7 @@
 
 **Mahendranath Prasannan | Rocky Linux 9 | Lab record, 1 January 2027**
 
-A push to `fastapi-agent-docker-lab` starts tests after Jenkins detects the change. To deploy, an operator starts another build with `DEPLOY_LAB` selected. That build repeats the tests, builds the image, starts the container and checks the API.
+Poll SCM was tested and then disabled. Start the job manually to test the current lab branch. To deploy, an operator starts another build with `DEPLOY_LAB` selected. That build repeats the tests, builds the image, starts the container and checks the API.
 
 ## 1. Understand the running system
 
@@ -235,7 +235,7 @@ A failed check does not restore the previous container. Preserve the volume. Do 
 
 **Why polling?** The original Jenkins UI used HTTP on an IP address. The lab switched to outbound SCM polling before saving a GitHub webhook. A future webhook should use a trusted HTTPS endpoint and signature verification. Polling does not secure a public HTTP admin login.
 
-### Configure one trigger
+### Optional exercise with Poll SCM
 
 1. Open fastapi-docker-cicd > Configuration > Triggers. Clear GitHub hook trigger for GITScm polling. Leave Build periodically off.
 2. Select Poll SCM and paste the entire schedule below. Save. This setting lives in the Jenkins job configuration.
@@ -267,6 +267,8 @@ git push origin fastapi-agent-docker-lab
 ```
 
 Wait for polling without clicking Build Now. In Console Output look for an SCM trigger, the matching checked-out commit, seven passing tests, a skipped deployment and a successful finish. A green result on a manual run does not prove polling worked.
+
+**Finish the exercise.** Clear Poll SCM in Triggers and save. This leaves the worker and app running.
 
 ### Evidence to keep for an interview
 

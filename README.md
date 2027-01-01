@@ -8,15 +8,22 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 ## FastAPI with Jenkins and Docker
 
+**Jenkins from scratch** · [Beginner lesson](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/JENKINS-FROM-SCRATCH.md) · [8-page PDF](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/JENKINS-FROM-SCRATCH.pdf)
+
+Learn where to add a node, write a first Jenkinsfile, extend CI with a deployment parameter and practice 20 interview questions. **Lab status on 1 January 2027**  
+ Poll SCM was tested and then switched off. Start builds manually.
+
+[Full Jenkinsfile](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/Jenkinsfile) · [Agent service](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/ops/jenkins-fastapi.service) · [Dockerfile](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/ops/Dockerfile) · [Build exclusions](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/ops/Dockerfile.dockerignore) · [Compose](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/ops/compose.yaml)
+
 **FastAPI delivery lab** · [Step-by-step guide and troubleshooting](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/FASTAPI-JENKINS-RUNBOOK.md) · [9-page PDF](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/FASTAPI-JENKINS-RUNBOOK.pdf)
 
 Reproduce the Jenkins agent setup, run seven tests, deploy with Docker Compose and verify SCM polling. Section 8 explains the errors we encountered. Section 9 covers recovery.
 
-The [issue tracker](issue_api.py) runs on a Rocky Linux host. Jenkins tests each detected revision of `fastapi-agent-docker-lab`. A deployment requires selecting `DEPLOY_LAB` when starting a build.
+The [issue tracker](issue_api.py) runs on a Rocky Linux host. Start a build to test the checked-out revision of `fastapi-agent-docker-lab`. A deployment requires selecting `DEPLOY_LAB` when starting a build.
 
 ```mermaid
 flowchart TD
-    A[GitHub branch] -->|Poll SCM detects a change| B[Jenkins checkout]
+    A[Manual build of lab branch] --> B[Jenkins checkout]
     B --> C[Python 3.12 environment and dependencies]
     C --> D[Run unit tests]
     D -->|Fail| E[Stop build]
@@ -40,7 +47,7 @@ python3.12 -m venv .venv
 
 1. Use a trusted Linux agent labeled `python312` with Git, `/bin/python3.12`, Docker and Compose. The [systemd template](ops/jenkins-fastapi.service) expects Java, the agent JAR, a local `agent.env` defining `JENKINS_URL`, and a separate secret file. Keep credentials outside Git.
 2. Configure the `fastapi-docker-cicd` job as **Pipeline script from SCM** with branch `*/fastapi-agent-docker-lab` and script path [Jenkinsfile](Jenkinsfile). Run **Build Now** once to establish the baseline.
-3. In **Triggers**, enable **Poll SCM** with `H/5 * * * *`. Jenkins checks about every five minutes. After a commit, look for **Started by an SCM change** in the console and confirm the deployment stage was skipped.
+3. Optional polling exercise only. In **Triggers**, enable **Poll SCM** with `H/5 * * * *`. Jenkins checks about every five minutes. After a commit, look for **Started by an SCM change** in the console and confirm the deployment stage was skipped. Clear **Poll SCM** and save to return to manual builds.
 4. To deploy, choose **Build with Parameters**, select **DEPLOY_LAB** and click **Build**. After tests pass, Jenkins builds the [image](ops/Dockerfile) and starts the [Compose project](ops/compose.yaml) on the agent host.
 
 ### Check the deployed API
