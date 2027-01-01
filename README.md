@@ -2,9 +2,54 @@
 
 Choose a topic or start with the [DevOps and AI roadmap](01-Roadmap/DEVOPS-ENGINEER-AI-ROADMAP.md). Open a lesson to read it on GitHub, or use its PDF for offline study.
 
-[Roadmap](#roadmap) · [Git](#git) · [Linux](#linux) · [Python](#python) · [Bash](#bash) · [Containers](#containers) · [AWS](#aws)
+[FastAPI CI/CD](#fastapi-with-jenkins-and-docker) · [Roadmap](#roadmap) · [Git](#git) · [Linux](#linux) · [Python](#python) · [Bash](#bash) · [Containers](#containers) · [AWS](#aws)
 
 Run lab commands from the repository root unless the lesson specifies another directory.
+
+## FastAPI with Jenkins and Docker
+
+The [issue tracker](issue_api.py) runs on a Rocky Linux host. Jenkins tests each detected revision of `fastapi-agent-docker-lab`. A deployment requires selecting `DEPLOY_LAB` when starting a build.
+
+```mermaid
+flowchart TD
+    A[GitHub branch] -->|Poll SCM detects a change| B[Jenkins checkout]
+    B --> C[Python 3.12 environment and dependencies]
+    C --> D[Run unit tests]
+    D -->|Fail| E[Stop build]
+    D -->|Pass| F{DEPLOY_LAB enabled?}
+    F -->|No| G[Finish CI]
+    F -->|Yes| H[Build and start with Docker Compose]
+    H --> I[Check container health and HTTP response]
+```
+
+### Run the tests locally
+
+From the repository root on Linux with Python 3.12 installed, run the same [test suite](test_issue_api.py) as Jenkins.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r fastapi-requirements.txt
+.venv/bin/python -m unittest -v test_issue_api
+```
+
+### Configure and verify Jenkins
+
+1. Use a trusted Linux agent labeled `python312` with Git, `/bin/python3.12`, Docker and Compose. The [systemd template](ops/jenkins-fastapi.service) expects Java, the agent JAR, a local `agent.env` defining `JENKINS_URL`, and a separate secret file. Keep credentials outside Git.
+2. Configure the `fastapi-docker-cicd` job as **Pipeline script from SCM** with branch `*/fastapi-agent-docker-lab` and script path [Jenkinsfile](Jenkinsfile). Run **Build Now** once to establish the baseline.
+3. In **Triggers**, enable **Poll SCM** with `H/5 * * * *`. Jenkins checks about every five minutes. After a commit, look for **Started by an SCM change** in the console and confirm the deployment stage was skipped.
+4. To deploy, choose **Build with Parameters**, select **DEPLOY_LAB** and click **Build**. After tests pass, Jenkins builds the [image](ops/Dockerfile) and starts the [Compose project](ops/compose.yaml) on the agent host.
+
+### Check the deployed API
+
+Run these checks on the agent host. The API binds to loopback and stores lab data in the `issues` volume.
+
+```bash
+docker compose -p fastapi-issue-lab -f ops/compose.yaml ps
+curl -fsS http://127.0.0.1:18080/
+```
+
+**Lab result on 1 January 2027**  
+Seven tests passed. After the parameterized deployment, the container was running and the root endpoint returned `{"status":"ok"}`. This check confirms the API responds. It does not test issue persistence after a restart.
 
 ## Roadmap
 
