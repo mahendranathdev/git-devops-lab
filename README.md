@@ -45,6 +45,10 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 ## Containers
 
+**FastAPI delivery lab** · [Step-by-step guide and troubleshooting](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/FASTAPI-JENKINS-RUNBOOK.md) · [9-page PDF](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/FASTAPI-JENKINS-RUNBOOK.pdf)
+
+Reproduce the Jenkins agent setup, run seven tests, deploy with Docker Compose and verify SCM polling. Section 8 explains the errors we encountered. Section 9 covers recovery.
+
 - [Docker interview guide · 40 questions, commands, VMs, Dockerfile and troubleshooting](06-Containers/DOCKER-INTERVIEW-GUIDE.md) · [PDF](06-Containers/DOCKER-INTERVIEW-GUIDE.pdf)
 - [Docker Day 1 · FastAPI lab](06-Containers/DOCKER-DAY-01.md) · [PDF](06-Containers/DOCKER-DAY-01.pdf)
 
