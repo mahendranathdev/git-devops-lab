@@ -8,6 +8,10 @@ Run lab commands from the repository root unless the lesson specifies another di
 
 ## FastAPI with Jenkins and Docker
 
+**FastAPI delivery lab** · [Step-by-step guide and troubleshooting](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/FASTAPI-JENKINS-RUNBOOK.md) · [9-page PDF](https://github.com/mahendranathdev/git-devops-lab/blob/fastapi-agent-docker-lab/06-Containers/FASTAPI-JENKINS-RUNBOOK.pdf)
+
+Reproduce the Jenkins agent setup, run seven tests, deploy with Docker Compose and verify SCM polling. Section 8 explains the errors we encountered. Section 9 covers recovery.
+
 The [issue tracker](issue_api.py) runs on a Rocky Linux host. Jenkins tests each detected revision of `fastapi-agent-docker-lab`. A deployment requires selecting `DEPLOY_LAB` when starting a build.
 
 ```mermaid
